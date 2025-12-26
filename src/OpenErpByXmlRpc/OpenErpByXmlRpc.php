@@ -242,6 +242,11 @@ class OpenErpByXmlRpc
     public function create(string $model, array $values): array
     {
         $result = $this->call($model, 'create', $values);
+        // if result is integer
+        if (is_int($result)) {
+            $result = $this->readOne($model, $result);
+        }
+
         if (false === is_array($result)) {
             throw new Exception('result must be an array');
         }
