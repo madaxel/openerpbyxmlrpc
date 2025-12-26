@@ -158,6 +158,25 @@ class Client
     }
 
     /**
+     * Execute an OpenERP workflow.
+     *
+     * @params  mixed   ... The list of parameter to pass in the XML-RPC call
+     *
+     * @return mixed The result of call
+     *
+     * @throws Exception If user is not logged in
+     */
+    public function workflow(){
+        if (null === $this->auth) {
+            throw new Exception('Impossible to call method if not logged');
+        }
+
+        $params = array_merge($this->auth, func_get_args());
+
+        return $this->internalCall('object', 'exec_workflow', $params);
+    }
+
+    /**
      * Get an OpenERP report.
      *
      * @params  mixed   ... The list of parameter to pass in the XML-RPC call
